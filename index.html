@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <title>ENERGY X-RAY — Интерактивный 3D-каталог энергетиков</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800;900&family=Unbounded:wght@600;700;800;900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+
+  <script>
+    (function () {
+      function showFatalError(title, details) {
+        var box = document.getElementById('error-overlay');
+        var msg = document.getElementById('error-message');
+        if (!box || !msg) return;
+        box.classList.add('visible');
+        msg.textContent = title + (details ? '\n\n' + details : '');
+      }
+
+      window.onerror = function (message, source, lineno, colno, error) {
+        var stack = error && error.stack ? error.stack : '';
+        showFatalError(
+          'Ошибка выполнения: ' + message,
+          (source ? source + ':' + lineno + ':' + colno + '\n' : '') + stack
+        );
+        return false;
+      };
+
+      window.addEventListener('unhandledrejection', function (event) {
+        var reason = event.reason;
+        var text = reason && reason.stack ? reason.stack : String(reason);
+        showFatalError('Необработанная ошибка Promise', text);
+      });
+    })();
+  </script>
+
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://unpkg.com/three@0.170.0/build/three.module.js",
+        "three/addons/": "https://unpkg.com/three@0.170.0/examples/jsm/"
+      }
+    }
+  </script>
+</head>
+<body>
+  <!-- Динамический фон и гигантская типографика за 3D-сценой -->
+  <div id="scene-backdrop" aria-hidden="true">
+    <div class="backdrop-glow"></div>
+    <div class="backdrop-vignette"></div>
+    <div id="bg-title-wrap">
+      <div id="bg-brand-sub">LIT ENERGY</div>
+      <h1 id="bg-title">CLASSIC</h1>
+    </div>
+  </div>
+
+  <!-- WebGL Canvas -->
+  <canvas id="webgl-canvas"></canvas>
+
+  <!-- UI Слой -->
+  <div id="ui-layer">
+    <!-- Верхняя панель навигации -->
+    <header class="top-hud">
+      <div class="top-row">
+        <div class="brand-badge">
+          <span class="pulse-dot"></span>
+          <span class="logo-text">3D SHOWCASE</span>
+        </div>
+
+        <nav id="brand-tabs" class="glass-scroll-bar" aria-label="Бренды энергетиков"></nav>
+
+        <div class="top-controls">
+          <div id="category-switch" class="segmented-control" role="group" aria-label="Категория напитков">
+            <button type="button" class="seg-btn active" data-cat="all">Все</button>
+            <button type="button" class="seg-btn" data-cat="energy">Энергетики</button>
+            <button type="button" class="seg-btn" data-cat="zero">Без сахара</button>
+          </div>
+
+          <button type="button" id="sound-toggle" class="icon-pill" title="Звуковые эффекты" aria-label="Включить или выключить звук">
+            <svg class="icon-sound-on" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+              <path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>
+              <path d="M19.07 4.93a10 10 0 0 1 0 14.14"></path>
+            </svg>
+            <svg class="icon-sound-off" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+              <line x1="23" y1="9" x2="17" y2="15"></line>
+              <line x1="17" y1="9" x2="23" y2="15"></line>
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <!-- Плашки выбора вкуса -->
+      <div class="flavor-row-wrap">
+        <div id="flavor-tabs" class="glass-scroll-bar" aria-label="Вкусы бренда"></div>
+      </div>
+    </header>
+
+    <!-- Боковые стрелки и зоны быстрого свайпа -->
+    <div id="swipe-left-zone" class="edge-nav edge-left">
+      <button type="button" id="prev-btn" class="nav-arrow" aria-label="Предыдущий вкус">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+          <polyline points="15 18 9 12 15 6"></polyline>
+        </svg>
+      </button>
+    </div>
+
+    <div id="swipe-right-zone" class="edge-nav edge-right">
+      <button type="button" id="next-btn" class="nav-arrow" aria-label="Следующий вкус">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+          <polyline points="9 18 15 12 9 6"></polyline>
+        </svg>
+      </button>
+    </div>
+
+    <!-- Карточка информации о напитке (левый нижний угол) -->
+    <aside id="info-card" class="glass-card">
+      <div class="card-header">
+        <span id="card-brand" class="card-brand-tag">LIT ENERGY</span>
+        <span id="card-sugar-badge" class="sugar-badge">CLASSIC</span>
+      </div>
+      <h2 id="card-flavor" class="card-title">Classic (Клюква-Барбарис)</h2>
+      <p id="card-desc" class="card-description"></p>
+
+      <div class="specs-grid">
+        <div class="spec-item">
+          <span class="spec-label">Объём</span>
+          <span id="card-volume" class="spec-value">0.45 л</span>
+        </div>
+        <div class="spec-item">
+          <span class="spec-label">Кофеин</span>
+          <span id="card-caffeine" class="spec-value">30 мг/100мл</span>
+        </div>
+        <div class="spec-item">
+          <span class="spec-label">Таурин</span>
+          <span id="card-taurine" class="spec-value">240 мг/100мл</span>
+        </div>
+        <div class="spec-item">
+          <span class="spec-label">Жидкость</span>
+          <span class="spec-liquid">
+            <span id="card-liquid-dot" class="liquid-dot"></span>
+            <span id="card-liquid-name" class="spec-value">Рубин</span>
+          </span>
+        </div>
+      </div>
+
+      <div class="card-counter">
+        <span id="flavor-counter">1 / 13</span>
+        <span class="hint-drag">Вращайте банку 360°</span>
+      </div>
+    </aside>
+
+    <!-- Центральная нижняя кнопка X-RAY -->
+    <div class="bottom-center-actions">
+      <button type="button" id="xray-btn" class="xray-button">
+        <span class="xray-btn-glow"></span>
+        <svg class="xray-icon-eye" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
+          <circle cx="12" cy="12" r="3"></circle>
+        </svg>
+        <svg class="xray-icon-close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <line x1="18" y1="6" x2="6" y2="18"></line>
+          <line x1="6" y1="6" x2="18" y2="18"></line>
+        </svg>
+        <span id="xray-btn-label">Заглянуть в банку</span>
+      </button>
+      <div id="xray-hint" class="xray-hint">Покрутите банку, чтобы взболтать напиток</div>
+    </div>
+  </div>
+
+  <!-- Заглушка портретной ориентации для мобильных устройств -->
+  <div id="orientation-overlay" role="dialog" aria-modal="true" aria-label="Поверните устройство">
+    <div class="orientation-content">
+      <div class="phone-anim-wrap">
+        <div class="phone-device">
+          <div class="phone-screen">
+            <div class="phone-can-mini"></div>
+          </div>
+          <div class="phone-notch"></div>
+        </div>
+        <svg class="rotate-arrow-svg" viewBox="0 0 64 64" fill="none">
+          <path d="M48 16C54.6 22.6 56.5 32.8 52.3 41.4C48.1 50 39.2 54.8 29.7 53.6" stroke="currentColor" stroke-width="3" stroke-linecap="round"/>
+          <polyline points="42 16 48 16 48 22" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </div>
+      <h2 class="orientation-title">Переверните экран горизонтально для полного погружения</h2>
+      <p class="orientation-subtitle">3D-витрина, эффект X-Ray и физика жидкости раскрываются в альбомном режиме</p>
+    </div>
+  </div>
+
+  <!-- Визуальный перехватчик ошибок -->
+  <div id="error-overlay" role="alert">
+    <div class="error-box">
+      <h3>Произошла ошибка</h3>
+      <pre id="error-message"></pre>
+      <button type="button" onclick="location.reload()">Перезагрузить страницу</button>
+    </div>
+  </div>
+
+  <script type="module" src="main.js"></script>
+</body>
+</html>
