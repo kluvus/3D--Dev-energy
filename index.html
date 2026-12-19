@@ -71,35 +71,20 @@
 
         <nav id="brand-tabs" class="glass-scroll-bar" aria-label="Бренды энергетиков"></nav>
 
-        <div class="top-controls">
-          <div id="category-switch" class="segmented-control" role="group" aria-label="Категория напитков">
-            <button type="button" class="seg-btn active" data-cat="all">Все</button>
-            <button type="button" class="seg-btn" data-cat="energy">Энергетики</button>
-            <button type="button" class="seg-btn" data-cat="zero">Без сахара</button>
-          </div>
-
-          <button type="button" id="sound-toggle" class="icon-pill" title="Звуковые эффекты" aria-label="Включить или выключить звук">
-            <svg class="icon-sound-on" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-              <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
-              <path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>
-              <path d="M19.07 4.93a10 10 0 0 1 0 14.14"></path>
-            </svg>
-            <svg class="icon-sound-off" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-              <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
-              <line x1="23" y1="9" x2="17" y2="15"></line>
-              <line x1="17" y1="9" x2="23" y2="15"></line>
-            </svg>
-          </button>
+        <div id="category-switch" class="segmented-control" role="group" aria-label="Категория напитков">
+          <button type="button" class="seg-btn active" data-cat="all">Все</button>
+          <button type="button" class="seg-btn" data-cat="energy">Энергетики</button>
+          <button type="button" class="seg-btn" data-cat="zero">Без сахара</button>
         </div>
       </div>
 
-      <!-- Плашки выбора вкуса -->
+      <!-- Второй ряд: крупные пилюли вкусов -->
       <div class="flavor-row-wrap">
         <div id="flavor-tabs" class="glass-scroll-bar" aria-label="Вкусы бренда"></div>
       </div>
     </header>
 
-    <!-- Боковые стрелки и зоны быстрого свайпа -->
+    <!-- Боковые стрелки строго по бокам от 3D-банки -->
     <div id="swipe-left-zone" class="edge-nav edge-left">
       <button type="button" id="prev-btn" class="nav-arrow" aria-label="Предыдущий вкус">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
@@ -116,60 +101,105 @@
       </button>
     </div>
 
-    <!-- Карточка информации о напитке (левый нижний угол) -->
+    <!-- Карточка характеристик слева внизу (сворачиваемая) -->
     <aside id="info-card" class="glass-card">
-      <div class="card-header">
-        <span id="card-brand" class="card-brand-tag">LIT ENERGY</span>
-        <span id="card-sugar-badge" class="sugar-badge">CLASSIC</span>
+      <div class="card-top-bar">
+        <div class="card-header-meta">
+          <span id="card-brand" class="card-brand-tag">LIT ENERGY</span>
+          <span id="card-sugar-badge" class="sugar-badge">ENERGY</span>
+        </div>
+        <button type="button" id="card-collapse-btn" class="card-collapse-btn" aria-expanded="true" aria-label="Свернуть или развернуть карточку" title="Свернуть / развернуть">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="6 9 12 15 18 9"></polyline>
+          </svg>
+        </button>
       </div>
+
       <h2 id="card-flavor" class="card-title">Classic (Клюква-Барбарис)</h2>
-      <p id="card-desc" class="card-description"></p>
 
-      <div class="specs-grid">
-        <div class="spec-item">
-          <span class="spec-label">Объём</span>
-          <span id="card-volume" class="spec-value">0.45 л</span>
-        </div>
-        <div class="spec-item">
-          <span class="spec-label">Кофеин</span>
-          <span id="card-caffeine" class="spec-value">30 мг/100мл</span>
-        </div>
-        <div class="spec-item">
-          <span class="spec-label">Таурин</span>
-          <span id="card-taurine" class="spec-value">240 мг/100мл</span>
-        </div>
-        <div class="spec-item">
-          <span class="spec-label">Жидкость</span>
-          <span class="spec-liquid">
-            <span id="card-liquid-dot" class="liquid-dot"></span>
-            <span id="card-liquid-name" class="spec-value">Рубин</span>
-          </span>
-        </div>
-      </div>
+      <div class="card-collapsible">
+        <p id="card-desc" class="card-description"></p>
 
-      <div class="card-counter">
-        <span id="flavor-counter">1 / 13</span>
-        <span class="hint-drag">Вращайте банку 360°</span>
+        <div class="specs-grid">
+          <div class="spec-item">
+            <span class="spec-label">Объём</span>
+            <span id="card-volume" class="spec-value">0.45 л</span>
+          </div>
+          <div class="spec-item">
+            <span class="spec-label">Кофеин</span>
+            <span id="card-caffeine" class="spec-value">30 мг/100мл</span>
+          </div>
+          <div class="spec-item">
+            <span class="spec-label">Таурин</span>
+            <span id="card-taurine" class="spec-value">240 мг/100мл</span>
+          </div>
+          <div class="spec-item">
+            <span class="spec-label">Жидкость</span>
+            <span class="spec-liquid">
+              <span id="card-liquid-dot" class="liquid-dot"></span>
+              <span id="card-liquid-name" class="spec-value">Рубин</span>
+            </span>
+          </div>
+        </div>
+
+        <div class="card-counter">
+          <span id="flavor-counter">1 / 13</span>
+          <span class="hint-drag">Нажмите на крышку банки</span>
+        </div>
       </div>
     </aside>
 
-    <!-- Центральная нижняя кнопка X-RAY -->
-    <div class="bottom-center-actions">
+    <!-- Правый нижний док действий: Звук, Полный экран и главная кнопка Открыть/Закрыть -->
+    <div class="bottom-right-dock">
+      <div class="utility-pills">
+        <button type="button" id="sound-toggle" class="icon-pill" title="Звуковые эффекты" aria-label="Включить или выключить звук">
+          <svg class="icon-sound-on" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+            <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+            <path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>
+            <path d="M19.07 4.93a10 10 0 0 1 0 14.14"></path>
+          </svg>
+          <svg class="icon-sound-off" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+            <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+            <line x1="23" y1="9" x2="17" y2="15"></line>
+            <line x1="17" y1="9" x2="23" y2="15"></line>
+          </svg>
+        </button>
+
+        <button type="button" id="fullscreen-btn" class="icon-pill fullscreen-pill" title="На весь экран" aria-label="На весь экран">
+          <svg class="icon-fs-enter" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="15 3 21 3 21 9"></polyline>
+            <polyline points="9 21 3 21 3 15"></polyline>
+            <line x1="21" y1="3" x2="14" y2="10"></line>
+            <line x1="3" y1="21" x2="10" y2="14"></line>
+          </svg>
+          <svg class="icon-fs-exit" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="4 14 10 14 10 20"></polyline>
+            <polyline points="20 10 14 10 14 4"></polyline>
+            <line x1="14" y1="10" x2="21" y2="3"></line>
+            <line x1="3" y1="21" x2="10" y2="14"></line>
+          </svg>
+          <span class="fs-label">На весь экран</span>
+        </button>
+      </div>
+
+      <div id="xray-hint" class="xray-hint">Покрутите банку — жидкость забурлит</div>
+
       <button type="button" id="xray-btn" class="xray-button">
-        <span class="xray-btn-glow"></span>
-        <svg class="xray-icon-eye" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <svg class="xray-icon-eye" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
           <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
           <circle cx="12" cy="12" r="3"></circle>
         </svg>
-        <svg class="xray-icon-close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <svg class="xray-icon-close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
           <line x1="18" y1="6" x2="6" y2="18"></line>
           <line x1="6" y1="6" x2="18" y2="18"></line>
         </svg>
-        <span id="xray-btn-label">Заглянуть в банку</span>
+        <span id="xray-btn-label">Открыть и заглянуть</span>
       </button>
-      <div id="xray-hint" class="xray-hint">Покрутите банку, чтобы взболтать напиток</div>
     </div>
   </div>
+
+  <!-- Всплывающее уведомление -->
+  <div id="toast-msg" role="status" aria-live="polite"></div>
 
   <!-- Заглушка портретной ориентации для мобильных устройств -->
   <div id="orientation-overlay" role="dialog" aria-modal="true" aria-label="Поверните устройство">
