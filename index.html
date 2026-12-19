@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
-  <title>ENERGY X-RAY — Интерактивный 3D-каталог энергетиков</title>
+  <title>ENERGY X-RAY — Премиальный 3D-шоукейс энергетиков</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800;900&family=Unbounded:wght@600;700;800;900&display=swap" rel="stylesheet" />
@@ -137,21 +137,52 @@
             <span class="spec-label">Жидкость</span>
             <span class="spec-liquid">
               <span id="card-liquid-dot" class="liquid-dot"></span>
-              <span id="card-liquid-name" class="spec-value">Рубин</span>
+              <span id="card-liquid-name" class="spec-value">Рубиновый</span>
             </span>
           </div>
         </div>
 
         <div class="card-counter">
           <span id="flavor-counter">1 / 13</span>
-          <span class="hint-drag">Нажмите на крышку банки</span>
+          <span class="hint-drag">Проведите по банке, чтобы стереть иней</span>
         </div>
       </div>
     </aside>
 
-    <!-- Правый нижний док действий: Звук, Полный экран и главная кнопка Открыть/Закрыть -->
+    <!-- Правый нижний док действий -->
     <div class="bottom-right-dock">
+      <!-- Индикатор давления PSI при взбалтывании -->
+      <div id="pressure-hud" class="pressure-hud" aria-live="polite">
+        <div class="pressure-top">
+          <span class="pressure-label">ДАВЛЕНИЕ</span>
+          <span id="pressure-psi" class="pressure-value">0 PSI</span>
+        </div>
+        <div class="pressure-bar-bg">
+          <div id="pressure-bar-fill" class="pressure-bar-fill"></div>
+        </div>
+      </div>
+
+      <div id="xray-hint" class="xray-hint">Наклоните телефон или покрутите банку</div>
+
+      <!-- Утилитарные кнопки -->
       <div class="utility-pills">
+        <button type="button" id="wipe-toggle" class="icon-pill" title="Режим стирания конденсата пальцем" aria-label="Стереть иней пальцем">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z"></path>
+          </svg>
+          <span class="pill-text">Стереть иней</span>
+        </button>
+
+        <button type="button" id="gyro-toggle" class="icon-pill" title="Управление гироскопом" aria-label="Включить гироскоп">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="9"></circle>
+            <path d="M3.6 9h16.8"></path>
+            <path d="M3.6 15h16.8"></path>
+            <path d="M12 3a14.5 14.5 0 0 1 0 18"></path>
+          </svg>
+          <span class="pill-text">Гиро</span>
+        </button>
+
         <button type="button" id="sound-toggle" class="icon-pill" title="Звуковые эффекты" aria-label="Включить или выключить звук">
           <svg class="icon-sound-on" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
             <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
@@ -178,23 +209,41 @@
             <line x1="14" y1="10" x2="21" y2="3"></line>
             <line x1="3" y1="21" x2="10" y2="14"></line>
           </svg>
-          <span class="fs-label">На весь экран</span>
+          <span class="pill-text fs-label">На весь экран</span>
         </button>
       </div>
 
-      <div id="xray-hint" class="xray-hint">Покрутите банку — жидкость забурлит</div>
+      <!-- Главные кнопки действий -->
+      <div class="action-buttons-row">
+        <button type="button" id="shake-btn" class="action-btn secondary-action" title="Удерживайте или нажимайте для взбалтывания">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M5 10l-2 2 2 2"></path>
+            <path d="M19 10l2 2-2 2"></path>
+            <rect x="8" y="4" width="8" height="16" rx="2"></rect>
+          </svg>
+          <span>Взболтать</span>
+        </button>
 
-      <button type="button" id="xray-btn" class="xray-button">
-        <svg class="xray-icon-eye" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-          <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
-          <circle cx="12" cy="12" r="3"></circle>
-        </svg>
-        <svg class="xray-icon-close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
-          <line x1="18" y1="6" x2="6" y2="18"></line>
-          <line x1="6" y1="6" x2="18" y2="18"></line>
-        </svg>
-        <span id="xray-btn-label">Открыть и заглянуть</span>
-      </button>
+        <button type="button" id="pour-btn" class="action-btn secondary-action">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M6 3h12l-1.5 16a2 2 0 0 1-2 2h-5a2 2 0 0 1-2-2L6 3z"></path>
+            <path d="M6.8 10h10.4"></path>
+          </svg>
+          <span id="pour-btn-label">Налить в стакан</span>
+        </button>
+
+        <button type="button" id="xray-btn" class="xray-button">
+          <svg class="xray-icon-eye" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
+            <circle cx="12" cy="12" r="3"></circle>
+          </svg>
+          <svg class="xray-icon-close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="18" y1="6" x2="6" y2="18"></line>
+            <line x1="6" y1="6" x2="18" y2="18"></line>
+          </svg>
+          <span id="xray-btn-label">Открыть</span>
+        </button>
+      </div>
     </div>
   </div>
 
@@ -217,7 +266,7 @@
         </svg>
       </div>
       <h2 class="orientation-title">Переверните экран горизонтально для полного погружения</h2>
-      <p class="orientation-subtitle">3D-витрина, эффект X-Ray и физика жидкости раскрываются в альбомном режиме</p>
+      <p class="orientation-subtitle">3D-подиум, налив в стакан, взбалтывание и гироскоп раскрываются в альбомном режиме</p>
     </div>
   </div>
 
