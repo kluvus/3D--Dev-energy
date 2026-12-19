@@ -89,6 +89,7 @@ export const DRINKS = [
     textColor: '#ffffff',
     liquidColor: '#ff1744',
     liquidName: 'Рубиновый',
+    ingredient: 'cranberry',
     description: 'Взрывной кисло-сладкий тандем спелой лесной клюквы и ностальгического барбариса с плотным газированным финишем.'
   },
   {
@@ -105,6 +106,7 @@ export const DRINKS = [
     textColor: '#ffffff',
     liquidColor: '#ffe066',
     liquidName: 'Светло-янтарный',
+    ingredient: 'energy',
     description: 'Классический тонизирующий профиль без лишних калорий: чистый цитрусово-ягодный заряд и ноль граммов сахара.'
   },
   {
@@ -121,6 +123,7 @@ export const DRINKS = [
     textColor: '#ffffff',
     liquidColor: '#5c4dff',
     liquidName: 'Чернично-фиолетовый',
+    ingredient: 'blueberry',
     description: 'Насыщенный вкус дикой северной черники с лёгкой прохладой и сбалансированной кислинкой.'
   },
   {
@@ -137,6 +140,7 @@ export const DRINKS = [
     textColor: '#1c1100',
     liquidColor: '#ffa600',
     liquidName: 'Тропический манго',
+    ingredient: 'mango',
     description: 'Спелый тропический манго, смягчённый сливочными нотами молодого кокоса — курортный заряд энергии.'
   },
   {
@@ -153,6 +157,7 @@ export const DRINKS = [
     textColor: '#ffffff',
     liquidColor: '#ff1f7a',
     liquidName: 'Ярко-малиновый',
+    ingredient: 'raspberry',
     description: 'Сочная садовая малина с освежающим ягодным ароматом и игристыми пузырьками.'
   },
   {
@@ -169,6 +174,7 @@ export const DRINKS = [
     textColor: '#ffffff',
     liquidColor: '#ff4fa3',
     liquidName: 'Неоново-розовый',
+    ingredient: 'strawberry',
     description: 'Яркая сладкая клубника в сочетании со вкусом той самой жвачки из детства.'
   },
   {
@@ -185,6 +191,7 @@ export const DRINKS = [
     textColor: '#ffffff',
     liquidColor: '#ff7b47',
     liquidName: 'Персиково-янтарный',
+    ingredient: 'peach',
     description: 'Бархатистый вкус спелого южного персика с лёгкой цитрусовой искрой.'
   },
   {
@@ -201,6 +208,7 @@ export const DRINKS = [
     textColor: '#ffffff',
     liquidColor: '#b80028',
     liquidName: 'Гранатово-рубиновый',
+    ingredient: 'pomegranate',
     description: 'Терпкий рубиновый гранат с глубоким ягодным характером и бодрящим послевкусием.'
   },
   {
@@ -217,6 +225,7 @@ export const DRINKS = [
     textColor: '#ffffff',
     liquidColor: '#5c2314',
     liquidName: 'Карамельная кола',
+    ingredient: 'cola',
     description: 'Легендарный пряный вкус колы, усиленный ударной дозой кофеина, таурина и витаминов.'
   },
   {
@@ -233,6 +242,7 @@ export const DRINKS = [
     textColor: '#0e1a00',
     liquidColor: '#c8ff1a',
     liquidName: 'Неоново-лаймовый',
+    ingredient: 'citrus',
     description: 'Резкий микс грейпфрута, лайма и сладкого апельсина для мгновенной перезагрузки.'
   },
   {
@@ -249,6 +259,7 @@ export const DRINKS = [
     textColor: '#1b1d12',
     liquidColor: '#fff099',
     liquidName: 'Солнечно-кремовый',
+    ingredient: 'pineapple',
     description: 'Безалкогольный тропический коктейль из спелого золотого ананаса и нежного кокосового молока.'
   },
   {
@@ -265,6 +276,7 @@ export const DRINKS = [
     textColor: '#141404',
     liquidColor: '#ffe93b',
     liquidName: 'Цитрусово-золотой',
+    ingredient: 'citrus',
     description: 'Экзотический японский цитрус юдзу с яркой цедрой и освежающей сухой кислинкой.'
   },
   {
@@ -281,6 +293,7 @@ export const DRINKS = [
     textColor: '#ffffff',
     liquidColor: '#00f5c8',
     liquidName: 'Бирюзовый тропик',
+    ingredient: 'tropical',
     description: 'Ураганное сочетание маракуйи, гуавы и лайма с турбо-эффектом для долгих ночей.'
   },
 
@@ -299,6 +312,7 @@ export const DRINKS = [
     textColor: '#ffffff',
     liquidColor: '#d9a400',
     liquidName: 'Золотой янтарь',
+    ingredient: 'energy',
     description: 'Культовый дерзкий вкус с мощным зарядом энергии, лёгкими карамельно-фруктовыми нотами и фирменным характером.'
   },
   {
@@ -315,6 +329,7 @@ export const DRINKS = [
     textColor: '#ffffff',
     liquidColor: '#e0b824',
     liquidName: 'Светлый янтарь',
+    ingredient: 'energy',
     description: 'Тот самый оригинальный вкус Monster, но в абсолютно лёгком формате без сахара и лишних калорий.'
   },
   {
@@ -331,6 +346,7 @@ export const DRINKS = [
     textColor: '#161b24',
     liquidColor: '#eef7ff',
     liquidName: 'Кристально-белый',
+    ingredient: 'citrus',
     description: 'Освежающий сухой цитрусовый вкус без сахара с текстурным ледяным послевкусием.'
   },
   {
@@ -347,6 +363,7 @@ export const DRINKS = [
     textColor: '#ffffff',
     liquidColor: '#ff9d00',
     liquidName: 'Густой манго',
+    ingredient: 'mango',
     description: 'Божественный коктейль из экзотических соков манго, гуавы, апельсина и маракуйи.'
   },
   {
@@ -363,6 +380,7 @@ export const DRINKS = [
     textColor: '#ffffff',
     liquidColor: '#ff5277',
     liquidName: 'Кораллово-розовый',
+    ingredient: 'tropical',
     description: 'Гавайский пунш из сочной маракуйи, сладкого апельсина и розовой гуавы — создан для серферов и покорителей волн.'
   },
   {
@@ -379,6 +397,7 @@ export const DRINKS = [
     textColor: '#ffffff',
     liquidColor: '#66ff88',
     liquidName: 'Изумрудный киви',
+    ingredient: 'citrus',
     description: 'Райский микс зелёного киви, сочного лайма и капли свежего огурца без единого грамма сахара.'
   },
   {
@@ -395,6 +414,7 @@ export const DRINKS = [
     textColor: '#ffffff',
     liquidColor: '#9647ff',
     liquidName: 'Фиолетовый неон',
+    ingredient: 'grape',
     description: 'Освежающий кисло-сладкий виноград с лёгкими цитрусовыми нотками в духе 70-х и без сахара.'
   },
   {
@@ -411,6 +431,7 @@ export const DRINKS = [
     textColor: '#260814',
     liquidColor: '#ff6ba3',
     liquidName: 'Нежно-клубничный',
+    ingredient: 'strawberry',
     description: 'Мечтательный вкус сладкой спелой клубники с бархатистой свежестью и нулём калорий.'
   },
   {
@@ -427,6 +448,7 @@ export const DRINKS = [
     textColor: '#1f0b03',
     liquidColor: '#ff8f4d',
     liquidName: 'Солнечный персик',
+    ingredient: 'peach',
     description: 'Насыщенный вкус садового персика с лёгкой летней игрой пузырьков без добавления сахара.'
   },
   {
@@ -443,6 +465,7 @@ export const DRINKS = [
     textColor: '#ffffff',
     liquidColor: '#ffaa1d',
     liquidName: 'Сидрово-золотой',
+    ingredient: 'apple',
     description: 'Хрустящее кисло-сладкое яблоко с лёгким характером сухого яблочного сидра.'
   },
   {
@@ -459,6 +482,7 @@ export const DRINKS = [
     textColor: '#0c1202',
     liquidColor: '#b3ff1a',
     liquidName: 'Кислотно-лаймовый',
+    ingredient: 'citrus',
     description: 'Ультра-гладкая текстура с микро-пузырьками закиси азота и резким сухим цитрусовым вкусом.'
   },
   {
@@ -475,6 +499,7 @@ export const DRINKS = [
     textColor: '#1d0b05',
     liquidColor: '#ff7733',
     liquidName: 'Нектариновый',
+    ingredient: 'peach',
     description: 'Деликатный сочный купаж сладкого персика и спелого нектарина с цветочным оттенком.'
   },
   {
@@ -491,6 +516,7 @@ export const DRINKS = [
     textColor: '#ffffff',
     liquidColor: '#f7ff66',
     liquidName: 'Лимонно-желтый',
+    ingredient: 'citrus',
     description: 'Австралийский цитрусовый лимонад с идеальным балансом искрящегося лимона и тростниковой сладости.'
   },
 
@@ -509,6 +535,7 @@ export const DRINKS = [
     textColor: '#ffffff',
     liquidColor: '#e8b931',
     liquidName: 'Золотистый',
+    ingredient: 'energy',
     description: 'Мировой эталон энергетических напитков: окрыляющая альпийская формула с классическим кисло-сладким вкусом.'
   },
   {
@@ -525,6 +552,7 @@ export const DRINKS = [
     textColor: '#ffffff',
     liquidColor: '#ebd059',
     liquidName: 'Светло-золотой',
+    ingredient: 'energy',
     description: 'Окрыляет без сахара — лёгкий классический вкус Red Bull при минимуме калорий.'
   },
   {
@@ -541,6 +569,7 @@ export const DRINKS = [
     textColor: '#ffffff',
     liquidColor: '#ff364e',
     liquidName: 'Арбузно-алый',
+    ingredient: 'watermelon',
     description: 'Свежий вкус спелого летнего арбуза с бодрящим альпийским тонусом.'
   },
   {
@@ -557,6 +586,7 @@ export const DRINKS = [
     textColor: '#ffffff',
     liquidColor: '#4575ff',
     liquidName: 'Чернично-синий',
+    ingredient: 'blueberry',
     description: 'Яркий ягодный букет дикой черники в фирменном изящном исполнении.'
   },
   {
@@ -573,6 +603,7 @@ export const DRINKS = [
     textColor: '#ffffff',
     liquidColor: '#00bfff',
     liquidName: 'Морской лазурный',
+    ingredient: 'blueberry',
     description: 'Редкий и благородный вкус северной ягоды ирги с тонкими цветочно-ягодными оттенками.'
   },
   {
@@ -589,6 +620,7 @@ export const DRINKS = [
     textColor: '#10243d',
     liquidColor: '#d9f6ff',
     liquidName: 'Морозно-ледяной',
+    ingredient: 'pineapple',
     description: 'Экзотический дуэт нежного кокоса и терпких голубых ягод асаи.'
   },
   {
@@ -605,6 +637,7 @@ export const DRINKS = [
     textColor: '#261c00',
     liquidColor: '#ffcc00',
     liquidName: 'Сочный тропик',
+    ingredient: 'tropical',
     description: 'Солнечный экзотический коктейль из маракуйи, ананаса и цитрусов.'
   },
   {
@@ -621,6 +654,7 @@ export const DRINKS = [
     textColor: '#ffffff',
     liquidColor: '#ff6e91',
     liquidName: 'Персиково-розовый',
+    ingredient: 'peach',
     description: 'Деликатный нежный вкус белого персика с освежающим цитрусовым акцентом.'
   },
   {
@@ -637,6 +671,7 @@ export const DRINKS = [
     textColor: '#ffffff',
     liquidColor: '#39e66d',
     liquidName: 'Изумрудный',
+    ingredient: 'citrus',
     description: 'Сочный зелёный заряд из кисловатого киви, свежего лайма и драгонфрута.'
   },
 
@@ -655,6 +690,7 @@ export const DRINKS = [
     textColor: '#ffffff',
     liquidColor: '#e6b800',
     liquidName: 'Янтарный',
+    ingredient: 'energy',
     description: 'Дерзкий оригинальный вкус с экстрактом женьшеня и мощным комплексом витаминов группы B.'
   },
   {
@@ -671,6 +707,7 @@ export const DRINKS = [
     textColor: '#ffffff',
     liquidColor: '#ffe073',
     liquidName: 'Светло-золотой',
+    ingredient: 'energy',
     description: 'Неудержимая энергия без сахара и калорий для максимальной концентрации.'
   },
   {
@@ -687,6 +724,7 @@ export const DRINKS = [
     textColor: '#ffffff',
     liquidColor: '#ff9500',
     liquidName: 'Спелый манго',
+    ingredient: 'mango',
     description: 'Сладкий мясистый манго и бархатный кокос в сочной газированной форме.'
   },
   {
@@ -703,6 +741,7 @@ export const DRINKS = [
     textColor: '#ffffff',
     liquidColor: '#4fff5e',
     liquidName: 'Яблочно-зелёный',
+    ingredient: 'apple',
     description: 'Бодрящий зелёный заряд хрустящего яблока и яркого киви.'
   },
   {
@@ -719,6 +758,7 @@ export const DRINKS = [
     textColor: '#ffffff',
     liquidColor: '#ff3d67',
     liquidName: 'Арбузный рубин',
+    ingredient: 'watermelon',
     description: 'Медовая дыня и освежающая сахарная мякоть арбуза в одном глотке.'
   },
   {
@@ -735,6 +775,7 @@ export const DRINKS = [
     textColor: '#ffffff',
     liquidColor: '#d91688',
     liquidName: 'Пурпурно-ягодный',
+    ingredient: 'raspberry',
     description: 'Дикий микс чёрной смородины, ежевики и малины с ягодной кислинкой.'
   },
   {
@@ -751,6 +792,7 @@ export const DRINKS = [
     textColor: '#ffffff',
     liquidColor: '#ff7722',
     liquidName: 'Тропический оранж',
+    ingredient: 'tropical',
     description: 'Экзотический пунш из ананаса, папайи и маракуйи для яркого драйва.'
   },
   {
@@ -767,6 +809,7 @@ export const DRINKS = [
     textColor: '#ffffff',
     liquidColor: '#38ffbf',
     liquidName: 'Мятно-лаймовый',
+    ingredient: 'mint',
     description: 'Освежающий сок лайма и прохладные листья перечной мяты с ударной дозой бодрости.'
   },
   {
@@ -783,6 +826,7 @@ export const DRINKS = [
     textColor: '#171200',
     liquidColor: '#ffe64d',
     liquidName: 'Бананово-золотой',
+    ingredient: 'banana',
     description: 'Необычный дерзкий вкус спелого банана с кремовым ароматом и высокой газацией.'
   },
   {
@@ -799,6 +843,7 @@ export const DRINKS = [
     textColor: '#ffffff',
     liquidColor: '#ff94b6',
     liquidName: 'Розовый личи',
+    ingredient: 'sakura',
     description: 'Изящная азиатская ягода личи в дуэте с сочной медовой грушей.'
   },
 
@@ -817,6 +862,7 @@ export const DRINKS = [
     textColor: '#111111',
     liquidColor: '#e8b923',
     liquidName: 'Энергичный янтарь',
+    ingredient: 'energy',
     description: 'Доступная классика с ярким тонизирующим характером, кофеином и витаминами.'
   },
   {
@@ -833,6 +879,7 @@ export const DRINKS = [
     textColor: '#ffffff',
     liquidColor: '#00e1ff',
     liquidName: 'Электрик-голубой',
+    ingredient: 'citrus',
     description: 'Повышенный заряд бодрости с освежающей цитрусово-ягодной формулой.'
   },
   {
@@ -849,6 +896,7 @@ export const DRINKS = [
     textColor: '#ffffff',
     liquidColor: '#9c73ff',
     liquidName: 'Сиреневый неон',
+    ingredient: 'blueberry',
     description: 'Необычное сочетание нежного персика и лесной голубики в режиме ноль сахара.'
   },
   {
@@ -865,6 +913,7 @@ export const DRINKS = [
     textColor: '#261708',
     liquidColor: '#ffe45e',
     liquidName: 'Лимонный крем',
+    ingredient: 'citrus',
     description: 'Десертный энергетик со вкусом хрустящей ванильной вафли и яркой лимонной начинки.'
   },
   {
@@ -881,6 +930,7 @@ export const DRINKS = [
     textColor: '#ffffff',
     liquidColor: '#6e45ff',
     liquidName: 'Черничная глазурь',
+    ingredient: 'blueberry',
     description: 'Сладкий глазированный пончик с ароматным черничным джемом внутри банки.'
   },
   {
@@ -897,6 +947,7 @@ export const DRINKS = [
     textColor: '#1f0b15',
     liquidColor: '#ffa3cc',
     liquidName: 'Воздушный зефир',
+    ingredient: 'sakura',
     description: 'Сливочно-ванильный вкус мягкого зефира маршмеллоу с бодрящими пузырьками.'
   },
   {
@@ -913,6 +964,7 @@ export const DRINKS = [
     textColor: '#ffffff',
     liquidColor: '#ff3b9a',
     liquidName: 'Розовый бабл-гам',
+    ingredient: 'strawberry',
     description: 'Фруктовая классика жевательной резинки для яркого настроения и заряда энергии.'
   },
   {
@@ -929,6 +981,7 @@ export const DRINKS = [
     textColor: '#ffffff',
     liquidColor: '#85ff2e',
     liquidName: 'Тропический зелёный',
+    ingredient: 'apple',
     description: 'Экзотический звездчатый фрукт карамбола и освежающая кислинка киви.'
   },
   {
@@ -944,7 +997,8 @@ export const DRINKS = [
     accentColor: '#4be38d',
     textColor: '#ffffff',
     liquidColor: '#7aff8e',
-    liquidName: 'Нефритовo-зелёный',
+    liquidName: 'Нефритово-зелёный',
+    ingredient: 'banana',
     description: 'Смелый дуэт ароматного южного фейхоа и мягкой сладости спелого банана.'
   },
   {
@@ -961,6 +1015,7 @@ export const DRINKS = [
     textColor: '#1f1200',
     liquidColor: '#ffaa00',
     liquidName: 'Золотой тропик',
+    ingredient: 'pineapple',
     description: 'Солнечный микс медового манго и искрящегося кисло-сладкого ананаса.'
   },
   {
@@ -977,6 +1032,7 @@ export const DRINKS = [
     textColor: '#ffffff',
     liquidColor: '#db1459',
     liquidName: 'Ягодный гранат',
+    ingredient: 'raspberry',
     description: 'Насыщенный букет лесных и садовых ягод с приятной освежающей терпкостью.'
   },
   {
@@ -993,6 +1049,7 @@ export const DRINKS = [
     textColor: '#ffffff',
     liquidColor: '#d90f3b',
     liquidName: 'Гранат-малина',
+    ingredient: 'pomegranate',
     description: 'Терпкий рубиновый гранат в гармонии со сладкой спелой малиной.'
   },
   {
@@ -1009,6 +1066,7 @@ export const DRINKS = [
     textColor: '#ffffff',
     liquidColor: '#2bffb8',
     liquidName: 'Искрящаяся мята',
+    ingredient: 'mint',
     description: 'Бодрящий ледяной цитрус лайма с прохладным ментоловым оттенком свежей мяты.'
   },
   {
@@ -1025,6 +1083,7 @@ export const DRINKS = [
     textColor: '#ffffff',
     liquidColor: '#ff6a00',
     liquidName: 'Сочный апельсин',
+    ingredient: 'citrus',
     description: 'Энергичный цитрусовый ритм спелого красного апельсина с цедровым ароматом.'
   },
   {
@@ -1041,6 +1100,7 @@ export const DRINKS = [
     textColor: '#ffffff',
     liquidColor: '#00ffaa',
     liquidName: 'Кибер-лайм',
+    ingredient: 'energy',
     description: 'Специальная киберспортивная формула с акцентом на реакцию, фокус и яркий вкус цитрус-маракуйя.'
   },
   {
@@ -1057,6 +1117,7 @@ export const DRINKS = [
     textColor: '#ffffff',
     liquidColor: '#2979ff',
     liquidName: 'Мана-синий',
+    ingredient: 'energy',
     description: 'Эликсир маны для затяжных каток: ягодно-голубичный вкус и стабильный прилив сил.'
   },
 
@@ -1075,6 +1136,7 @@ export const DRINKS = [
     textColor: '#ffffff',
     liquidColor: '#d9b218',
     liquidName: 'Гоночный янтарь',
+    ingredient: 'energy',
     description: 'Прямолинейный драйвовый вкус с характерной кислинкой и быстрым откликом.'
   },
   {
@@ -1091,6 +1153,7 @@ export const DRINKS = [
     textColor: '#ffffff',
     liquidColor: '#4dff3d',
     liquidName: 'Нитро-зелёный',
+    ingredient: 'apple',
     description: 'Сочный нитро-ускоритель со вкусом зелёного яблока, киви и карамболы.'
   },
   {
@@ -1107,6 +1170,7 @@ export const DRINKS = [
     textColor: '#ffffff',
     liquidColor: '#e6174f',
     liquidName: 'Малиново-красный',
+    ingredient: 'raspberry',
     description: 'Мощный ягодный пинок клюквы, малины и вишни для максимальных оборотов.'
   },
   {
@@ -1123,6 +1187,7 @@ export const DRINKS = [
     textColor: '#141700',
     liquidColor: '#e5ff1a',
     liquidName: 'Неоновый цитрус',
+    ingredient: 'citrus',
     description: 'Ударная волна свежего лайма, лимона и кислого грейпфрута.'
   },
   {
@@ -1139,6 +1204,7 @@ export const DRINKS = [
     textColor: '#ffffff',
     liquidColor: '#ff8547',
     liquidName: 'Тропическая гуава',
+    ingredient: 'mango',
     description: 'Экзотический дуэт розовой гуавы и сочного манго с нулевым содержанием сахара.'
   },
   {
@@ -1155,6 +1221,7 @@ export const DRINKS = [
     textColor: '#ffffff',
     liquidColor: '#52ff88',
     liquidName: 'Кактусовый неон',
+    ingredient: 'mint',
     description: 'Редкий колумбийский фрукт луло в сочетании с освежающим соком кактуса.'
   },
   {
@@ -1171,6 +1238,7 @@ export const DRINKS = [
     textColor: '#ffffff',
     liquidColor: '#ff47a9',
     liquidName: 'Жвачный розовый',
+    ingredient: 'strawberry',
     description: 'Взрывная сладость фруктового бабл-гама на высоких оборотах.'
   },
   {
@@ -1187,6 +1255,7 @@ export const DRINKS = [
     textColor: '#ffffff',
     liquidColor: '#84ff33',
     liquidName: 'Свеже-зелёный',
+    ingredient: 'apple',
     description: 'Хрустящее зелёное яблоко с тропической кислинкой спелой карамболы.'
   },
   {
@@ -1203,6 +1272,7 @@ export const DRINKS = [
     textColor: '#ffffff',
     liquidColor: '#ff3370',
     liquidName: 'Ягодная карамель',
+    ingredient: 'cranberry',
     description: 'Насыщенный вкус ягодного карамельного леденца с бодрой газацией.'
   },
 
@@ -1221,6 +1291,7 @@ export const DRINKS = [
     textColor: '#ffffff',
     liquidColor: '#e8c425',
     liquidName: 'Золотой разряд',
+    ingredient: 'energy',
     description: 'Высоковольтный оригинальный вкус с чистым бодрящим профилем и сбалансированной газацией.'
   },
   {
@@ -1237,6 +1308,7 @@ export const DRINKS = [
     textColor: '#ffffff',
     liquidColor: '#f0df75',
     liquidName: 'Кристально-золотой',
+    ingredient: 'energy',
     description: 'Мощный электрический заряд энергии при нулевом содержании сахара.'
   },
   {
@@ -1253,6 +1325,7 @@ export const DRINKS = [
     textColor: '#ffffff',
     liquidColor: '#9333ea',
     liquidName: 'Аметистовый',
+    ingredient: 'blueberry',
     description: 'Терпкий сок спелого граната и нежная лесная голубика с искрящимся шлейфом.'
   },
   {
@@ -1269,6 +1342,7 @@ export const DRINKS = [
     textColor: '#ffffff',
     liquidColor: '#ff7700',
     liquidName: 'Огненно-оранжевый',
+    ingredient: 'citrus',
     description: 'Сочный сладкий апельсин и ароматная тропическая маракуйя.'
   },
   {
@@ -1285,6 +1359,7 @@ export const DRINKS = [
     textColor: '#ffffff',
     liquidColor: '#ffb703',
     liquidName: 'Манго-цитрус',
+    ingredient: 'mango',
     description: 'Сладость золотого манго, уравновешенная резкой кислинкой свежего лайма.'
   },
   {
@@ -1301,6 +1376,7 @@ export const DRINKS = [
     textColor: '#ffffff',
     liquidColor: '#7a1222',
     liquidName: 'Вишнёвая кола',
+    ingredient: 'cherry',
     description: 'Бархатная спелая вишня в объятиях классической пряной колы.'
   },
   {
@@ -1317,6 +1393,7 @@ export const DRINKS = [
     textColor: '#ffffff',
     liquidColor: '#ff4d88',
     liquidName: 'Малиново-розовый',
+    ingredient: 'raspberry',
     description: 'Сочная малина в изысканном сочетании с цветочной сладостью личи.'
   },
   {
@@ -1333,6 +1410,7 @@ export const DRINKS = [
     textColor: '#ffffff',
     liquidColor: '#4ade80',
     liquidName: 'Светло-мятный',
+    ingredient: 'mint',
     description: 'Лёгкая горчинка розового помело и ледяная свежесть садовой мяты.'
   },
   {
@@ -1349,6 +1427,7 @@ export const DRINKS = [
     textColor: '#ffffff',
     liquidColor: '#ff99c8',
     liquidName: 'Нежная сакура',
+    ingredient: 'sakura',
     description: 'Деликатный аромат цветов японской сакуры и сочная мякоть белого персика.'
   },
   {
@@ -1365,6 +1444,7 @@ export const DRINKS = [
     textColor: '#ffffff',
     liquidColor: '#8b3dff',
     liquidName: 'Тёмная слива',
+    ingredient: 'plum',
     description: 'Лимитированный десертный вкус печёной спелой сливы с нотами корицы и ванильной выпечки.'
   },
   {
@@ -1381,6 +1461,7 @@ export const DRINKS = [
     textColor: '#ffffff',
     liquidColor: '#9ef01a',
     liquidName: 'Зелёный крыжовник',
+    ingredient: 'apple',
     description: 'Освежающая садовая кислинка зелёного крыжовника и сочного яблока.'
   },
   {
@@ -1397,6 +1478,7 @@ export const DRINKS = [
     textColor: '#ffffff',
     liquidColor: '#a855f7',
     liquidName: 'Фиолетово-рубиновый',
+    ingredient: 'grape',
     description: 'Сладкий тёмный виноград в ярком союзе с ароматной тропической гуавой.'
   },
   {
@@ -1413,6 +1495,7 @@ export const DRINKS = [
     textColor: '#ffffff',
     liquidColor: '#ff3b7f',
     liquidName: 'Конфетно-ягодный',
+    ingredient: 'strawberry',
     description: 'Яркий калейдоскоп сладких ягодных конфет с мощным энергетическим эффектом.'
   },
 
@@ -1431,6 +1514,7 @@ export const DRINKS = [
     textColor: '#ffffff',
     liquidColor: '#e0aa22',
     liquidName: 'Благородный янтарь',
+    ingredient: 'energy',
     description: 'Фирменный насыщенный вкус с идеальным балансом сладости, кислинки и бодрящего кофеина.'
   },
   {
@@ -1447,6 +1531,7 @@ export const DRINKS = [
     textColor: '#ffffff',
     liquidColor: '#ffe07d',
     liquidName: 'Светлый янтарь',
+    ingredient: 'energy',
     description: 'Чистый тонус без сахара для ритма большого города и ночных студийных сессий.'
   },
   {
@@ -1463,6 +1548,7 @@ export const DRINKS = [
     textColor: '#ffffff',
     liquidColor: '#c25e00',
     liquidName: 'Янтарный пуэр',
+    ingredient: 'citrus',
     description: 'Авторский бленд выдержанного чёрного чая пуэр и сочного абхазского мандарина.'
   },
   {
@@ -1479,6 +1565,7 @@ export const DRINKS = [
     textColor: '#ffffff',
     liquidColor: '#00c8ff',
     liquidName: 'Электрик-лазурь',
+    ingredient: 'blueberry',
     description: 'Яркая кисло-сладкая голубая малина с прохладным ягодным финишем.'
   },
   {
@@ -1495,6 +1582,7 @@ export const DRINKS = [
     textColor: '#ffffff',
     liquidColor: '#d91143',
     liquidName: 'Гранатовый рубин',
+    ingredient: 'pomegranate',
     description: 'Глубокий южный гранат и пряная сладость барбариса с плотным вкусом.'
   },
   {
@@ -1511,6 +1599,7 @@ export const DRINKS = [
     textColor: '#ffffff',
     liquidColor: '#ff8811',
     liquidName: 'Сочный цитрус',
+    ingredient: 'citrus',
     description: 'Тройной цитрусовый удар красного грейпфрута, сладкого апельсина и свежего лимона.'
   },
   {
@@ -1527,6 +1616,7 @@ export const DRINKS = [
     textColor: '#ffffff',
     liquidColor: '#22e65d',
     liquidName: 'Изумрудный тархун',
+    ingredient: 'mint',
     description: 'Пряный аромат свежего эстрагона в сочетании с хрустящим зелёным яблоком.'
   },
   {
@@ -1543,6 +1633,7 @@ export const DRINKS = [
     textColor: '#ffffff',
     liquidColor: '#ff3867',
     liquidName: 'Клубничный рубин',
+    ingredient: 'strawberry',
     description: 'Спелая летняя клубника с освежающим соком лайма и листочками мяты.'
   },
   {
@@ -1559,6 +1650,7 @@ export const DRINKS = [
     textColor: '#ffffff',
     liquidColor: '#9e0020',
     liquidName: 'Тёмная черешня',
+    ingredient: 'cherry',
     description: 'Богатый вкус крупной южной черешни с лёгкой косточковой терпкостью и мощным зарядом.'
   }
 ];
